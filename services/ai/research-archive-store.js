@@ -209,7 +209,7 @@ export async function finishRun({ userId, requestId, result }) {
         finishedAt: new Date(Math.max(Date.now(), selected.startedAt.getTime())),
       },
     },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (!finished) throw new ArchiveRefusal('conflict', 'Research outcome is already final.');
   return runJson(finished);

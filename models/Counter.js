@@ -15,7 +15,7 @@ export async function nextSequence(name) {
   const counter = await Counter.findOneAndUpdate(
     { _id: name },
     { $inc: { value: 1 } },
-    { upsert: true, new: true },
+    { upsert: true, returnDocument: 'after' },
   );
   if (!Number.isSafeInteger(counter.value)) throw new Error('Sequence exhausted.');
   return counter.value;

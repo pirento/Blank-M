@@ -189,7 +189,9 @@ async function applySubscriptionEntity(entity) {
     if (!(FINAL_STATUSES.includes(ours.razorpayStatus) && !FINAL_STATUSES.includes(status))) {
       update.$set.razorpayStatus = status;
     }
-    return Subscription.findOneAndUpdate({ _id: ours._id }, update, { new: true }).lean();
+    return Subscription.findOneAndUpdate({ _id: ours._id }, update, {
+      returnDocument: 'after',
+    }).lean();
   }
   // A subscription created from the Razorpay dashboard: match the member from its
   // notes, but never replace a subscription we already track for them.
@@ -201,7 +203,7 @@ async function applySubscriptionEntity(entity) {
     return await Subscription.findOneAndUpdate(
       { _id: userId, razorpaySubscriptionId: null },
       update,
-      { upsert: true, new: true },
+      { upsert: true, returnDocument: 'after' },
     ).lean();
   } catch (error) {
     // The member already has another subscription on record: leave it alone.

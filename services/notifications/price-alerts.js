@@ -99,7 +99,7 @@ export async function reactivateAlert(userId, id) {
   const row = await PriceAlert.findOneAndUpdate(
     { _id: id, userId },
     { $set: { status: 'active', triggeredAt: null, triggeredPrice: null } },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (!row) throw new HttpError('This alert is no longer available.', 404);
   return toAlert(row);
@@ -134,7 +134,7 @@ async function checkAlerts(rows, quoteUserId) {
       const claimed = await PriceAlert.findOneAndUpdate(
         { _id: row._id, status: 'active' },
         { $set: { status: 'triggered', triggeredAt: new Date(), triggeredPrice: price } },
-        { new: true },
+        { returnDocument: 'after' },
       ).lean();
       if (!claimed) continue;
       const direction = claimed.condition === 'above' ? 'rose to' : 'fell to';

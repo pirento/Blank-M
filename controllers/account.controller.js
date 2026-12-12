@@ -214,7 +214,7 @@ export async function saveNotifications(req, res) {
   const row = await AccountSettings.findOneAndUpdate(
     { _id: req.member.userId },
     { $set: parsed.data },
-    { upsert: true, new: true },
+    { upsert: true, returnDocument: 'after' },
   ).lean();
   res.json({
     weeklyReportEmail: Boolean(row.weeklyReportEmail),

@@ -59,9 +59,8 @@ tradeSchema.index({ userId: 1, tradeDate: -1, _id: -1 });
 // Unlinks trades when their strategy is deleted, and per-strategy performance.
 tradeSchema.index({ userId: 1, strategyId: 1 });
 
-tradeSchema.pre('validate', function settleNet(next) {
+tradeSchema.pre('validate', function settleNet() {
   this.netPnl = Math.round((Number(this.grossPnl) - Number(this.charges)) * 100) / 100;
-  next();
 });
 
 export const Trade = mongoose.models.Trade || mongoose.model('Trade', tradeSchema);

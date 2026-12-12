@@ -14,3 +14,9 @@ overrides:
   follow-redirects: ^1.16.2
   # supertest's qs: 6.16.1 fixes the stringify DoS advisory.
   qs: ^6.16.1
+  # openai, jsdom and vitest: ws 8.23.0 fixes the unbounded pong DoS advisory.
+  ws: ^8.23.0
+  # jspdf (PDF export): dompurify 3.5.0 fixes the SAFE_FOR_TEMPLATES bypass advisories.
+  dompurify: ^3.5.0
+  # eslint (dev only): cross-spawn 7.1.1 fixes the Windows command injection advisories.
+  cross-spawn: ^7.1.1

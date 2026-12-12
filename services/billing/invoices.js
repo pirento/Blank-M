@@ -97,7 +97,7 @@ export async function issueInvoice(paymentId) {
       ],
     },
     { $set: { invoiceClaimedAt: claimedAt } },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (!payment) return Invoice.findOne({ paymentId }).lean();
   try {

@@ -90,7 +90,7 @@ export async function attachTradeScreenshot(userId, id, file) {
   const previous = await Trade.findOneAndUpdate(
     { _id: id, userId },
     { $set: { screenshotPath: path } },
-    { new: false },
+    { returnDocument: 'before' },
   ).lean();
   if (!previous) {
     // The trade was deleted while uploading; do not leave the image behind.
