@@ -90,7 +90,7 @@ export async function resumeAnnouncements() {
   const row = await Announcement.findOneAndUpdate(
     { status: 'sending', $or: [{ leaseUntil: null }, { leaseUntil: { $lt: now } }] },
     { $set: { leaseUntil: new Date(now.getTime() + LEASE_MS) } },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (row) await runSafely(row);
 }

@@ -161,7 +161,7 @@ export async function claimAccessRequest(request, status, actor) {
         purgeAt: new Date(now.getTime() + KEEP_DECIDED_MS),
       },
     },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (!updated) throw new HttpError('Another administrator already handled this request.', 409);
   return toRequest(updated);

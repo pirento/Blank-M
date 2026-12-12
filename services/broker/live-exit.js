@@ -163,7 +163,7 @@ export async function exitLiveOrder({ user, session, orderId, confirmSymbol }) {
         exitError: null,
       },
     },
-    { new: true },
+    { returnDocument: 'after' },
   );
   if (!claimed) throw new HttpError('An exit was already sent for this order.', 409);
   try {

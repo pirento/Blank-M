@@ -7,7 +7,7 @@ OpenAI-assisted research and broker links. Zerodha, Dhan, Upstox, Fyers and Ange
 into the journal (daily automatic import); balance, holdings and live orders come from Zerodha or
 Upstox.
 
-**Stack:** Node.js 22 · Express 4 (MVC) · MongoDB with Mongoose 8 · EJS templates · plain
+**Stack:** Node.js 22 · Express 4 (MVC) · MongoDB with Mongoose 9 · EJS templates · plain
 JavaScript ES modules (no TypeScript, no client build step) · Tailwind CSS 4 · Chart.js ·
 OpenAI Responses API · Zerodha Kite Connect.
 

@@ -60,7 +60,7 @@ export async function updateStrategy(userId, id, input) {
         tradeDate: value.date,
       },
     },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (!updated) throw new HttpError('This strategy is no longer available.', 404);
   return toStrategy(updated);
@@ -86,7 +86,7 @@ export async function setStrategyStage(userId, id, input) {
         stageHistory: { $each: [{ stage, at: new Date(), note }], $slice: -MAX_STAGE_HISTORY },
       },
     },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (updated) return toStrategy(updated);
   // Already at that stage (nothing to record), or not this member's.
@@ -139,7 +139,7 @@ export async function updateRule(userId, id, input) {
   const updated = await TradingRule.findOneAndUpdate(
     { _id: id, userId },
     { $set: value },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (!updated) throw new HttpError('This rule is no longer available.', 404);
   return toRule(updated);

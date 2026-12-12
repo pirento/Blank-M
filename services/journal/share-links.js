@@ -94,7 +94,7 @@ export async function revokeShareLink(userId, id) {
   const row = await ShareLink.findOneAndUpdate(
     { _id: id, userId },
     { $set: { revokedAt: new Date() } },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (!row) throw new HttpError('This share link is no longer available.', 404);
   return toShareLink(row);
@@ -109,7 +109,7 @@ export async function openShareLink(token) {
   const link = await ShareLink.findOneAndUpdate(
     { tokenHash: digest(token), revokedAt: null, expiresAt: { $gt: new Date() } },
     { $set: { lastViewedAt: new Date() }, $inc: { viewCount: 1 } },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (!link) return null;
   // A suspended or removed member's journal stops being shared too.

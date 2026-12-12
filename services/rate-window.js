@@ -36,7 +36,7 @@ export async function reserveAttempts(buckets, windowMs, now = Date.now()) {
     const row = await RateWindow.findOneAndUpdate(
       { _id: bucket.key, attempts: { $lt: bucket.limit } },
       { $inc: { attempts: 1 } },
-      { new: true },
+      { returnDocument: 'after' },
     ).lean();
     if (row) {
       reserved.push(bucket.key);

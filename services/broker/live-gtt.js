@@ -126,7 +126,7 @@ async function sendStopTargetGtt(user, order, adapter) {
       exitStatus: { $in: [null, 'rejected'] },
     },
     { $set: { gttStatus: 'unknown', gttStop: stop, gttTarget: target, gttError: null } },
-    { new: true },
+    { returnDocument: 'after' },
   );
   if (!claimed) {
     throw new HttpError('A GTT was already sent for this order.', 409, { claimLost: true });

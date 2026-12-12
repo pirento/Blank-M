@@ -163,7 +163,7 @@ async function close(row, exitPrice, exitReason) {
         netPnl: economics.netPnl,
       },
     },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   return closed;
 }

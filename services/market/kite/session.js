@@ -138,7 +138,7 @@ export async function saveConnection(userId, sessionId, authorizationExpiresAt, 
     stored = await BrokerConnection.findOneAndUpdate(
       { userId, provider: 'kite', brokerUserId: result.brokerUserId },
       { $set: values },
-      { new: true },
+      { returnDocument: 'after' },
     );
     if (!stored) {
       const existing = await BrokerConnection.exists({ userId, provider: 'kite' });

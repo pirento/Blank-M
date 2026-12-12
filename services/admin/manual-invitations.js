@@ -189,7 +189,7 @@ export async function claimManualInvitation({ tokenHash }) {
         claimedAt: now,
       },
     },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (!claimed) throw invalid();
   return {

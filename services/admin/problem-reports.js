@@ -116,7 +116,7 @@ export async function resolveProblemReport(id, input, actor) {
         purgeAt: new Date(now.getTime() + KEEP_FIXED_MS),
       },
     },
-    { new: true },
+    { returnDocument: 'after' },
   ).lean();
   if (!report) throw new HttpError('This report is already fixed or no longer exists.', 404);
   await AdminAuditLog.create({

@@ -157,7 +157,7 @@ export async function recordSignIn(user, userAgent) {
         },
       },
     ],
-    { projection: { knownDevices: 1 } },
+    { projection: { knownDevices: 1 }, updatePipeline: true },
   ).lean();
   const known = before?.knownDevices ?? [];
   if (known.length && !known.includes(hash)) void newSignInEmail(user, device);
@@ -462,7 +462,7 @@ export async function consumeLinkToken(token, purpose) {
   const record = await AuthToken.findOneAndUpdate(
     { tokenHash: sha256Hex(token), purpose, usedAt: null, expiresAt: { $gt: now } },
     { $set: { usedAt: now } },
-    { new: true },
+    { returnDocument: 'after' },
   );
   if (!record) throw new HttpError('This link is invalid or has expired. Request a new one.', 400);
   const user = await User.findById(record.userId);

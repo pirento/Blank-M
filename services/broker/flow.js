@@ -220,7 +220,7 @@ async function consumeMarker(stateHash, context) {
     marker = await BrokerOAuthState.findOneAndUpdate(
       { _id: stateHash, usedAt: null, expiresAt: { $gt: new Date() } },
       { $set: { usedAt: new Date() } },
-      { new: true },
+      { returnDocument: 'after' },
     ).lean();
   } catch {
     throw invalid();
